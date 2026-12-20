@@ -1,0 +1,43 @@
+git-type: cmd
+pr-title: "chore(deps): switch from gopkg.in/yaml.v3 to go.yaml.in/yaml/v4"
+# Don't enable auto-merge. Pull requests are merged manually after review.
+pr-auto-merge: false
+merge-type:
+  - squash
+commit-message: "chore(deps): switch from gopkg.in/yaml.v3 to go.yaml.in/yaml/v4"
+branch: migrate-yaml-v4
+labels:
+  - migrate-yaml-v4
+pr-body: |
+  ## Motivation
+
+  gopkg.in/yaml.v3 is no longer maintained. go.yaml.in/yaml is its maintained successor by the YAML organization.
+  We use v4 to align with aqua, which already uses go.yaml.in/yaml/v4.
+
+  - https://github.com/suzuki-shunsuke/ghtkn-go-sdk/pull/551
+
+  ## Changes
+
+  - Replace the import of gopkg.in/yaml.v3 with go.yaml.in/yaml/v4
+  - Update go.mod and go.sum (`go mod tidy`)
+
+  Only `yaml.Unmarshal` and `yaml.NewDecoder` are used, and their APIs are the same in v4.
+skip-forks: true
+fetch-depth: 1
+repo:
+  - aquaproj/aqua-registry-updater
+  - aquaproj/ar2
+  - aquaproj/registry-tool
+  - lintnet/lintnet
+  - suzuki-shunsuke/cobra-util
+  - suzuki-shunsuke/disable-checkout-persist-credentials
+  - suzuki-shunsuke/ghalint
+  - suzuki-shunsuke/ghaperf
+  - suzuki-shunsuke/ghatm
+  - suzuki-shunsuke/ghproj
+  - suzuki-shunsuke/ghwhapp
+  - suzuki-shunsuke/pinact
+  - suzuki-shunsuke/rgo
+  - suzuki-shunsuke/tfcmt
+  - suzuki-shunsuke/tfprovidercheck
+  - suzuki-shunsuke/validate-pr-review-app
