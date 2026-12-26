@@ -1,0 +1,25 @@
+git-type: cmd
+pr-title: "ci: remove the check-commit-signing workflow"
+# Don't enable auto-merge. Pull requests are merged manually after review.
+pr-auto-merge: false
+merge-type:
+  - squash
+commit-message: "ci: remove the check-commit-signing workflow"
+branch: remove-check-commit-signing
+labels:
+  - remove-check-commit-signing
+pr-body: |
+  ## Motivation
+
+  The workflow doesn't work anymore, because GitHub disabled `pull_request_target` in public repositories by default.
+  It is also unnecessary, because it was for pull requests from external contributors.
+
+  - https://github.com/suzuki-shunsuke/batch-task/issues/32
+  - https://blog.github.com/changelog/2026-09-17-workflow-execution-protections-in-github-actions-generally-available/
+
+  ## Changes
+
+  - Remove the workflow to check if all commits are signed
+  - Remove the workflow from the lockfile `.github/workflows/actions.lock` if the lockfile has it
+skip-forks: true
+fetch-depth: 1
